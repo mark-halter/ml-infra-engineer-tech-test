@@ -1,0 +1,21 @@
+# Features to monitor (must exist in both reference and stream CSVs)
+features:
+  - f_num1
+  - f_num2
+
+# Streaming
+batch_size: 200
+
+# Detectors to run and their thresholds
+detectors:
+  psi:
+    enabled: true
+    # Typical thresholds: 0.1 (minor), 0.25 (moderate), 0.5 (major)
+    alert_threshold: 0.25
+    nbins: 10
+    use_quantile_bins: true
+
+  ks:
+    enabled: true
+    # Alert if p-value at or below this threshold
+    pvalue_alert_threshold: 0.01
